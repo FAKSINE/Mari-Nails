@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Modelo v1 — site de serviços para studio de unhas (cardápio de serviços com agendamento pelo WhatsApp). Base estrutural: cardápio digital v6.1. Sem fotos, sem dependências externas. -->
+<!-- Modelo v2 — só esmaltação em gel e alongamento molde F1, preços de lançamento abaixo da média de Paulínia-SP (pesquisa dez/2026), tema rosa com vidro reforçado. Base: v1. Sem fotos, sem dependências externas. -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mari Nails — Serviços e agendamento</title>
-<meta name="description" content="Serviços do Mari Nails, em Guarulhos — SP. Manicure, pedicure, esmaltação em gel, alongamento e combos, com agendamento pelo WhatsApp.">
+<meta name="description" content="Serviços do Mari Nails, em Paulínia — SP. Esmaltação em gel e alongamento no molde F1, com agendamento pelo WhatsApp.">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -17,9 +17,9 @@
   .wrap{max-width:600px;margin:0 auto;background:#100d0a;padding-bottom:120px}
 
   /* ---------- Cabeçalho do studio (bloco sólido, tipográfico) ---------- */
-  .brand{background:#1c1611;padding:28px 20px 22px;border-bottom:1px solid #2a211a}
-  .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#d99a86;margin-bottom:8px}
-  .brand h1{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+  .brand{background:radial-gradient(ellipse 100% 90% at 50% 0%,rgba(239,110,166,.28),rgba(239,110,166,0) 62%),#1c1611;padding:28px 20px 22px;border-bottom:1px solid rgba(239,110,166,.25)}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ef6ea6;margin-bottom:8px}
+  .brand h1{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:linear-gradient(90deg,#f9a8c9,#ef6ea6 55%,#f6c3da);-webkit-background-clip:text;background-clip:text;color:transparent}
   .brand .meta{font-size:14px;color:#cfc4b4;margin-top:10px;line-height:1.6}
   .brand .meta strong{color:#f4ede1;font-weight:600}
   .status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:#100d0a;border:1px solid #3a2f24;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
@@ -28,28 +28,28 @@
   .status small{font-weight:500;color:#b3a393}
 
   /* ---------- Faixa de atendimento (vidro, sem foto) ---------- */
-  .info-strip{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 20px 0;padding:12px 14px;background:rgba(28,22,17,.72);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(255,255,255,.10);border-radius:10px;font-size:13px;color:#cfc4b4}
-  .info-strip b{color:#d99a86}
+  .info-strip{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 20px 0;padding:12px 14px;background:rgba(46,26,38,.72);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(239,110,166,.30);border-radius:10px;font-size:13px;color:#cfc4b4}
+  .info-strip b{color:#ef6ea6}
 
   /* ---------- Busca ---------- */
   .searchbar{padding:16px 20px 4px}
   .searchbar input{
-    width:100%;background:rgba(28,22,17,.72);
-    -webkit-backdrop-filter:blur(12px) saturate(140%);
-    backdrop-filter:blur(12px) saturate(140%);
+    width:100%;background:rgba(46,26,38,.72);
+    -webkit-backdrop-filter:blur(18px) saturate(170%);
+    backdrop-filter:blur(18px) saturate(170%);
     border:1px solid rgba(255,255,255,.10);border-radius:10px;color:#f4ede1;
     font-size:16px;padding:13px 15px;outline:none;
   }
   .searchbar input::placeholder{color:#8a7d6e}
-  .searchbar input:focus{border-color:#d99a86}
+  .searchbar input:focus{border-color:#ef6ea6}
 
   /* ---------- Navegação ---------- */
   nav{
     position:sticky;top:0;z-index:15;
     background:rgba(16,13,10,.72);
-    -webkit-backdrop-filter:blur(14px) saturate(140%);
-    backdrop-filter:blur(14px) saturate(140%);
-    border-bottom:1px solid rgba(255,255,255,.08);
+    -webkit-backdrop-filter:blur(20px) saturate(170%);
+    backdrop-filter:blur(20px) saturate(170%);
+    border-bottom:1px solid rgba(239,110,166,.25);
     display:flex;overflow-x:auto;padding:0 12px;scrollbar-width:none;
   }
   nav::-webkit-scrollbar{display:none}
@@ -58,31 +58,31 @@
     font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
     padding:14px 12px 12px;border-bottom:2px solid transparent;white-space:nowrap;
   }
-  nav a.active{color:#d99a86;border-bottom-color:#d99a86}
+  nav a.active{color:#ef6ea6;border-bottom-color:#ef6ea6}
 
   main{padding:6px 0 0}
   section{padding:26px 20px 6px;scroll-margin-top:56px}
-  .section-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#d99a86;margin-bottom:5px}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ef6ea6;margin-bottom:5px}
   h2{font-size:22px;font-weight:800;letter-spacing:.2px;margin-bottom:4px}
   .section-note{font-size:14px;color:#b3a393;margin-bottom:18px}
   .empty-msg{display:none;padding:32px 20px;text-align:center;color:#b3a393;font-size:15px}
 
   /* ---------- Serviços em linha (sem foto) ---------- */
   .tag-inline{
-    display:inline-block;background:#d99a86;color:#1c1210;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+    display:inline-block;background:#ef6ea6;color:#1c1210;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
     padding:4px 9px;border-radius:4px;margin-bottom:8px;
   }
   .row{display:flex;gap:14px;background:#1c1611;border:1px solid #2a211a;border-radius:14px;padding:16px;margin-bottom:14px;align-items:center;cursor:pointer}
-  .row-mark{flex:0 0 4px;width:4px;align-self:stretch;border-radius:99px;background:#d99a86}
+  .row-mark{flex:0 0 4px;width:4px;align-self:stretch;border-radius:99px;background:#ef6ea6}
   .row-body{flex:1;min-width:0}
   .row-head{display:flex;align-items:baseline;gap:8px}
   .row-head h3{font-size:16px;font-weight:700;line-height:1.35}
   .row-body p{font-size:14px;color:#b3a393;line-height:1.5;margin-top:4px}
   .row-duration{font-size:12px;color:#8a7d6e;margin-top:6px}
   .row-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
-  .price{font-size:16px;font-weight:800;color:#d99a86;white-space:nowrap}
+  .price{font-size:16px;font-weight:800;color:#ef6ea6;white-space:nowrap}
   .btn-add-sm{
-    flex:0 0 auto;background:transparent;color:#d99a86;border:1px solid #d99a86;border-radius:8px;
+    flex:0 0 auto;background:transparent;color:#ef6ea6;border:1px solid #ef6ea6;border-radius:8px;
     font-size:14px;font-weight:800;padding:8px 14px;cursor:pointer;
   }
 
@@ -100,17 +100,17 @@
   .cart-bar{
     position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;
     width:min(560px,calc(100% - 32px));
-    display:none;background:rgba(28,22,17,.60);
-    -webkit-backdrop-filter:blur(22px) saturate(160%);
-    backdrop-filter:blur(22px) saturate(160%);
-    color:#f4ede1;border:1px solid rgba(255,255,255,.16);border-radius:12px;
+    display:none;background:rgba(46,26,38,.60);
+    -webkit-backdrop-filter:blur(26px) saturate(180%);
+    backdrop-filter:blur(26px) saturate(180%);
+    color:#f4ede1;border:1px solid rgba(239,110,166,.35);border-radius:12px;
     font-size:16px;font-weight:800;padding:16px 20px;cursor:pointer;
-    box-shadow:0 8px 24px rgba(0,0,0,.45);
+    box-shadow:0 10px 36px rgba(239,110,166,.22),0 8px 24px rgba(0,0,0,.45);
     justify-content:space-between;align-items:center;gap:10px;
   }
   .cart-bar.show{display:flex}
-  .cart-bar .count{background:#d99a86;color:#1c1210;border-radius:999px;font-size:13px;padding:2px 9px;margin-left:8px}
-  .cart-bar #cart-total{color:#d99a86;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .cart-bar .count{background:#ef6ea6;color:#1c1210;border-radius:999px;font-size:13px;padding:2px 9px;margin-left:8px}
+  .cart-bar #cart-total{color:#ef6ea6;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 
   /* ---------- Overlays / sheets ---------- */
   .overlay{
@@ -120,16 +120,16 @@
   .overlay.open{display:flex}
   .sheet{
     width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
-    background:rgba(28,22,17,.92);
-    -webkit-backdrop-filter:blur(18px) saturate(140%);
-    backdrop-filter:blur(18px) saturate(140%);
+    background:rgba(46,26,38,.92);
+    -webkit-backdrop-filter:blur(24px) saturate(170%);
+    backdrop-filter:blur(24px) saturate(170%);
     border-radius:18px 18px 0 0;padding:8px 20px 20px;
   }
   .sheet-grip{width:44px;height:4px;background:#4a3d2e;border-radius:99px;margin:8px auto 14px}
   .sheet-close{margin-left:auto;background:none;border:0;color:#b3a393;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
   .check{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #2a211a;cursor:pointer;font-size:15px}
   .check:last-child{border-bottom:0}
-  .check input{accent-color:#d99a86;width:18px;height:18px;flex:0 0 auto}
+  .check input{accent-color:#ef6ea6;width:18px;height:18px;flex:0 0 auto}
   .check .free{margin-left:auto;font-size:12px;color:#8a7d6e}
   .qty-btn{
     width:44px;height:44px;border-radius:50%;border:1px solid #4a3d2e;background:#100d0a;color:#f4ede1;
@@ -138,7 +138,7 @@
   .qty-btn:disabled{opacity:.35;cursor:not-allowed}
   .qty-num{font-size:17px;font-weight:800;min-width:22px;text-align:center}
   .btn-confirm{
-    width:100%;margin-top:14px;background:#d99a86;color:#1c1210;border:0;border-radius:10px;
+    width:100%;margin-top:14px;background:#ef6ea6;color:#1c1210;border:0;border-radius:10px;
     font-size:16px;font-weight:800;padding:16px;cursor:pointer;
   }
   .btn-confirm:disabled{opacity:.45;cursor:not-allowed}
@@ -146,9 +146,9 @@
   /* ---------- Tela de detalhes do serviço ---------- */
   .details-sheet{
     width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
-    background:rgba(28,22,17,.92);
-    -webkit-backdrop-filter:blur(18px) saturate(140%);
-    backdrop-filter:blur(18px) saturate(140%);
+    background:rgba(46,26,38,.92);
+    -webkit-backdrop-filter:blur(24px) saturate(170%);
+    backdrop-filter:blur(24px) saturate(170%);
     border-radius:18px 18px 0 0;
   }
   .details-body{padding:20px 20px 8px}
@@ -156,16 +156,16 @@
   .details-head h3{font-size:22px;font-weight:800;line-height:1.25}
   .details-head .price{font-size:20px}
   .details-body .long-desc{font-size:15px;color:#cfc4b4;line-height:1.6;margin-top:10px}
-  .details-body h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#d99a86;margin:20px 0 8px}
+  .details-body h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#ef6ea6;margin:20px 0 8px}
   .details-body ul{list-style:none}
   .details-body ul li{font-size:14px;color:#cfc4b4;padding:5px 0 5px 18px;position:relative}
-  .details-body ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:#d99a86}
+  .details-body ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:#ef6ea6}
   .detail-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #2a211a;font-size:14px}
   .detail-row span:first-child{color:#b3a393;flex:0 0 auto}
   .detail-row span:last-child{text-align:right;font-weight:600}
-  .details-actions{position:sticky;bottom:0;background:rgba(28,22,17,.78);
-    -webkit-backdrop-filter:blur(16px) saturate(140%);
-    backdrop-filter:blur(16px) saturate(140%);
+  .details-actions{position:sticky;bottom:0;background:rgba(46,26,38,.78);
+    -webkit-backdrop-filter:blur(22px) saturate(170%);
+    backdrop-filter:blur(22px) saturate(170%);
     padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.09);margin-top:20px}
   .details-close-row{display:flex;justify-content:flex-end;padding:10px 12px 0}
   .details-close-row .sheet-close{margin-left:0}
@@ -178,21 +178,21 @@
   .drawer.open{display:flex}
   .drawer-sheet{
     width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
-    background:rgba(28,22,17,.92);
-    -webkit-backdrop-filter:blur(18px) saturate(140%);
-    backdrop-filter:blur(18px) saturate(140%);
+    background:rgba(46,26,38,.92);
+    -webkit-backdrop-filter:blur(24px) saturate(170%);
+    backdrop-filter:blur(24px) saturate(170%);
     border-radius:18px 18px 0 0;padding:8px 20px 24px;
   }
   .drawer-sheet h3{font-size:19px;font-weight:800;margin:6px 0 4px}
   .drawer-sheet .sub{font-size:13px;color:#b3a393;margin-bottom:14px}
   .steps{display:flex;gap:6px;margin:12px 0 6px}
   .step{flex:1;text-align:center;font-size:12px;font-weight:700;color:#8a7d6e;background:#100d0a;border:1px solid #2a211a;border-radius:8px;padding:8px 4px;line-height:1.4}
-  .step b{display:block;color:#d99a86;font-size:13px}
-  .step.active{color:#f4ede1;border-color:#d99a86}
+  .step b{display:block;color:#ef6ea6;font-size:13px}
+  .step.active{color:#f4ede1;border-color:#ef6ea6}
   .cart-item{padding:14px 0;border-bottom:1px solid #2a211a}
   .cart-item-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
   .cart-item-head b{font-size:15px}
-  .cart-item-head .ci-price{font-weight:800;color:#d99a86;white-space:nowrap}
+  .cart-item-head .ci-price{font-weight:800;color:#ef6ea6;white-space:nowrap}
   .cart-item .detail{font-size:13px;color:#b3a393;line-height:1.6;margin-top:5px}
   .ci-controls{display:flex;align-items:center;gap:12px;margin-top:10px}
   .ci-controls .qty-btn{width:44px;height:44px;font-size:18px}
@@ -203,20 +203,20 @@
     width:100%;background:#100d0a;border:1px solid #4a3d2e;border-radius:10px;color:#f4ede1;
     font-size:15px;padding:12px;outline:none;font-family:inherit;
   }
-  .field input:focus{border-color:#d99a86}
+  .field input:focus{border-color:#ef6ea6}
   .field input[type="date"]{min-height:44px}
   .pills{display:flex;gap:8px;flex-wrap:wrap}
   .pill{
     border:1px solid #4a3d2e;background:#100d0a;color:#f4ede1;border-radius:999px;
     font-size:14px;font-weight:700;padding:10px 16px;cursor:pointer;min-height:44px;
   }
-  .pill.selected{background:#d99a86;border-color:#d99a86;color:#1c1210}
+  .pill.selected{background:#ef6ea6;border-color:#ef6ea6;color:#1c1210}
   .fulfill{display:flex;gap:8px;margin-top:20px}
   .fulfill .pill{flex:1;text-align:center;padding:12px 8px}
   .totals{margin-top:20px;padding-top:14px;border-top:1px solid #2a211a}
   .totals .line{display:flex;justify-content:space-between;font-size:14px;color:#b3a393;padding:3px 0}
   .totals .line.total{font-size:18px;font-weight:800;color:#f4ede1;padding-top:8px}
-  .totals .line.total span:last-child{color:#d99a86}
+  .totals .line.total span:last-child{color:#ef6ea6}
   .btn-whats{
     width:100%;margin-top:16px;background:#1e7a46;color:#fff;border:0;border-radius:10px;
     font-size:16px;font-weight:800;padding:16px;cursor:pointer;
@@ -235,11 +235,11 @@
     .details-actions{background:#1c1611}
   }
   .drawer-note{font-size:12px;color:#8a7d6e;line-height:1.6;margin-top:12px;text-align:center}
-  .linklike{background:none;border:0;color:#d99a86;font-size:inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0}
+  .linklike{background:none;border:0;color:#ef6ea6;font-size:inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0}
   .privacy-body p{font-size:14px;color:#b3a393;line-height:1.65;margin-top:10px}
   .privacy-body p b{color:#f4ede1}
-  .privacy-body h4{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#d99a86;margin:20px 0 4px}
-  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #d99a86;outline-offset:2px}
+  .privacy-body h4{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#ef6ea6;margin:20px 0 4px}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ef6ea6;outline-offset:2px}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
   @media (min-width:600px){
     .sheet,.drawer-sheet{border-radius:18px;margin-bottom:24px}
@@ -257,7 +257,7 @@
   <header class="brand">
     <p class="eyebrow">Studio de unhas</p>
     <h1>Mari Nails</h1>
-    <p class="meta"><strong>Guarulhos — SP</strong><br>Segunda a sábado, das 9h às 19h · Atendimento com hora marcada</p>
+    <p class="meta"><strong>Paulínia — SP</strong><br>Segunda a sábado, das 9h às 19h · Atendimento com hora marcada</p>
     <span class="status" id="status-pill"><span class="dot"></span><span id="status-text">Aberto agora</span></span>
   </header>
 
@@ -267,14 +267,12 @@
   </div>
 
   <div class="searchbar">
-    <input type="search" id="search" placeholder="Buscar serviço — ex.: gel, spa, alongamento" aria-label="Buscar serviço">
+    <input type="search" id="search" placeholder="Buscar serviço — ex.: gel, francesinha, F1" aria-label="Buscar serviço">
   </div>
 
   <nav aria-label="Categorias de serviços" id="cat-nav">
-    <a href="#maos" class="active">Mãos</a>
-    <a href="#pes">Pés</a>
-    <a href="#alongamento">Alongamento</a>
-    <a href="#combos">Combos</a>
+    <a href="#gel" class="active">Esmaltação em Gel</a>
+    <a href="#f1">Alongamento F1</a>
   </nav>
 
   <main id="menu"></main>
@@ -283,7 +281,7 @@
   <aside class="info" aria-label="Informações do agendamento">
     <h2>Como agendar</h2>
     <p>Toque em um serviço para ver o que inclui, a duração e os cuidados. Depois toque em Adicionar e escolha a data e o horário. O agendamento vai pronto para o WhatsApp do studio, para confirmar.</p>
-    <p><strong>Endereço:</strong> Guarulhos — SP<br><strong>Horário:</strong> segunda a sábado, das 9h às 19h</p>
+    <p><strong>Endereço:</strong> Paulínia — SP<br><strong>Horário:</strong> segunda a sábado, das 9h às 19h</p>
     <p><strong>Pagamento:</strong> Pix, cartão ou dinheiro — na hora do atendimento.<br><strong>Cancelamento:</strong> avise com pelo menos 3h de antecedência pelo WhatsApp.</p>
   </aside>
 
@@ -398,73 +396,41 @@
 var WHATSAPP_NUMBER = "5511999999999"; // FICTÍCIO — trocar pelo número do cliente
 
 var SERVICES = [
-  { id: "manicure", cat: "maos", name: "Manicure simples", price: 3500, duration: "45 min",
-    desc: "Cutilagem, lixamento e esmaltação tradicional.",
-    longDesc: "Cuidado completo das unhas das mãos: cutilagem, lixamento no formato que você preferir e esmaltação tradicional com a cor da sua escolha.",
-    includes: ["Cutilagem", "Lixamento e polimento", "Esmaltação tradicional", "Hidratação das cutículas"],
-    care: "Evite molhar as mãos nas 2h seguintes para o esmalte fixar bem." },
-  { id: "gel-maos", cat: "maos", name: "Esmaltação em gel", price: 5500, duration: "1h", tag: "Mais pedido",
+  { id: "gel", cat: "gel", name: "Esmaltação em gel", price: 7000, duration: "1h",
     desc: "Esmalte em gel com brilho intenso e duração de até 3 semanas.",
     longDesc: "Esmaltação em gel sobre a unha natural: preparo da unha, aplicação do gel e secagem em cabine. Brilho intenso e duração de até 3 semanas, sem descascar.",
     includes: ["Preparo da unha natural", "Esmalte em gel (cor à escolha)", "Secagem em cabine UV/LED", "Finalização com óleo de cutícula"],
     care: "Não use a unha como ferramenta nos primeiros dias. Retire sempre no studio." },
-  { id: "spa-maos", cat: "maos", name: "Spa das mãos", price: 4500, duration: "1h",
-    desc: "Manicure completa com esfoliação e hidratação profunda.",
-    longDesc: "Manicure completa com um ritual de cuidado: esfoliação suave, hidratação profunda com máscara e massagem relaxante nas mãos.",
-    includes: ["Manicure completa", "Esfoliação", "Máscara hidratante", "Massagem relaxante"],
-    care: "Ideal para mãos ressecadas. Evite produtos de limpeza sem luva no dia." },
-  { id: "pedicure", cat: "pes", name: "Pedicure simples", price: 4000, duration: "50 min",
-    desc: "Cutilagem, lixamento e esmaltação tradicional nos pés.",
-    longDesc: "Cuidado completo dos pés: cutilagem, lixamento das unhas, remoção suave de calosidades e esmaltação tradicional.",
-    includes: ["Cutilagem", "Lixamento das unhas", "Remoção suave de calosidades", "Esmaltação tradicional"],
-    care: "Use calçado confortável e aberto após o atendimento." },
-  { id: "gel-pes", cat: "pes", name: "Pedicure com esmaltação em gel", price: 7500, duration: "1h10",
-    desc: "Pedicure completa com esmalte em gel de longa duração.",
-    longDesc: "Pedicure completa com esmalte em gel: unhas dos pés com brilho intenso e duração de até 4 semanas, perfeito para quem usa sapato fechado.",
-    includes: ["Pedicure completa", "Esmalte em gel (cor à escolha)", "Secagem em cabine UV/LED", "Hidratação dos pés"],
-    care: "Duração de até 4 semanas. Retire sempre no studio." },
-  { id: "spa-pes", cat: "pes", name: "Spa dos pés", price: 5500, duration: "1h",
-    desc: "Pedicure completa com escalda-pés, esfoliação e massagem.",
-    longDesc: "Pedicure completa com ritual de spa: escalda-pés relaxante, esfoliação, hidratação profunda e massagem nos pés e nas pernas.",
-    includes: ["Pedicure completa", "Escalda-pés", "Esfoliação e hidratação profunda", "Massagem nos pés e pernas"],
-    care: "Chegue com os pés limpos e evite salto alto no resto do dia." },
-  { id: "along-gel", cat: "alongamento", name: "Alongamento em gel", price: 18000, duration: "2h30",
-    desc: "Unhas alongadas em gel, no formato e tamanho que você quiser.",
-    longDesc: "Alongamento em gel sobre a unha natural ou tip: formato e tamanho à sua escolha, com acabamento natural e resistente.",
-    includes: ["Preparo da unha natural", "Alongamento em gel", "Formato à escolha (quadrada, redonda, almond)", "Esmaltação tradicional incluída"],
-    care: "Manutenção a cada 3 semanas. Não arranque o alongamento em casa." },
-  { id: "along-fibra", cat: "alongamento", name: "Alongamento em fibra", price: 20000, duration: "2h30",
-    desc: "Alongamento em fibra de vidro, mais resistente e natural.",
-    longDesc: "Alongamento em fibra de vidro: o mais resistente e com o acabamento mais natural. Ideal para unhas fracas ou roídas.",
-    includes: ["Preparo da unha natural", "Aplicação da fibra de vidro", "Formato à escolha", "Esmaltação tradicional incluída"],
-    care: "Manutenção a cada 3 semanas. Evite pancadas na ponta das unhas." },
-  { id: "manutencao", cat: "alongamento", name: "Manutenção", price: 12000, duration: "1h30",
-    desc: "Retoque do crescimento e troca do esmalte do alongamento.",
-    longDesc: "Manutenção do alongamento: preenchimento do crescimento, correção de eventuais quebras e troca do esmalte.",
-    includes: ["Preenchimento do crescimento", "Correção de quebras", "Nova esmaltação"],
-    care: "Faça a cada 3 semanas para o alongamento durar bem." },
-  { id: "remocao", cat: "alongamento", name: "Remoção", price: 4000, duration: "30 min",
+  { id: "gel-francesinha", cat: "gel", name: "Esmaltação em gel com francesinha", price: 7500, duration: "1h10",
+    desc: "Esmalte em gel com francesinha clássica, delicada e duradoura.",
+    longDesc: "Esmaltação em gel com francesinha feita à mão: o clássico branco na pontinha, com o mesmo brilho e a mesma duração do gel simples.",
+    includes: ["Preparo da unha natural", "Esmalte em gel (cor à escolha)", "Francesinha feita à mão", "Secagem em cabine UV/LED"],
+    care: "Não use a unha como ferramenta nos primeiros dias. Retire sempre no studio." },
+  { id: "remocao-gel", cat: "gel", name: "Remoção de esmaltação em gel", price: 3000, duration: "30 min",
+    desc: "Remoção segura da esmaltação em gel, sem danificar a unha natural.",
+    longDesc: "Remoção da esmaltação em gel com produto específico e técnica segura, seguida de hidratação da unha e da cutícula.",
+    includes: ["Remoção com produto específico", "Lixamento suave", "Hidratação da unha e cutícula"],
+    care: "Nunca arranque o gel em casa: isso danifica a unha." },
+  { id: "along-f1", cat: "f1", name: "Alongamento em gel molde F1", price: 13000, duration: "2h30",
+    desc: "Unhas alongadas no molde F1, no formato e tamanho que você quiser.",
+    longDesc: "Alongamento em gel no molde F1 (dual form): formato e tamanho à sua escolha, com acabamento natural, resistente e esmaltação em gel inclusa.",
+    includes: ["Preparo da unha natural", "Aplicação no molde F1", "Formato à escolha (quadrada, redonda, almond)", "Esmaltação em gel incluída"],
+    care: "Manutenção recomendada em até 30 dias. Não arranque o alongamento em casa." },
+  { id: "manutencao-f1", cat: "f1", name: "Manutenção do alongamento F1", price: 11000, duration: "1h30",
+    desc: "Retoque do crescimento e renovação da esmaltação do alongamento.",
+    longDesc: "Manutenção do alongamento F1: preenchimento do crescimento, correção de eventuais quebras e nova esmaltação em gel.",
+    includes: ["Preenchimento do crescimento", "Correção de quebras", "Nova esmaltação em gel"],
+    care: "Válida até 30 dias após a aplicação. Depois do prazo, cobra-se nova aplicação." },
+  { id: "remocao-along", cat: "f1", name: "Remoção do alongamento", price: 4000, duration: "30 min",
     desc: "Remoção segura do alongamento, sem danificar a unha natural.",
-    longDesc: "Remoção do alongamento em gel ou fibra com técnica segura, seguida de hidratação da unha natural.",
-    includes: ["Remoção segura do alongamento", "Lixamento suave", "Hidratação da unha natural"],
-    care: "Nunca arranque o alongamento em casa: isso danifica a unha." },
-  { id: "combo-maos-pes", cat: "combos", name: "Manicure + Pedicure", price: 6500, duration: "1h30",
-    desc: "Mãos e pés cuidados no mesmo atendimento.",
-    longDesc: "O clássico do studio: manicure e pedicure simples no mesmo atendimento, com esmaltação tradicional nas mãos e nos pés.",
-    includes: ["Manicure simples completa", "Pedicure simples completa", "Esmaltação tradicional"],
-    care: "Reserve 1h30 sem pressa e venha com os pés limpos." },
-  { id: "combo-gel", cat: "combos", name: "Manicure + Pedicure + gel", price: 11000, duration: "2h", tag: "Mais pedido",
-    desc: "Mãos e pés com esmaltação em gel de longa duração.",
-    longDesc: "Manicure e pedicure com esmaltação em gel nas mãos e nos pés. Saia do studio pronta para até 3 semanas sem retoque.",
-    includes: ["Manicure com esmalte em gel", "Pedicure com esmalte em gel", "Secagem em cabine UV/LED"],
-    care: "Duração de até 3 semanas nas mãos e 4 nos pés." }
+    longDesc: "Remoção do alongamento em gel com técnica segura, seguida de hidratação da unha natural.",
+    includes: ["Remoção com produto específico", "Lixamento suave", "Hidratação da unha natural"],
+    care: "Nunca arranque o alongamento em casa: isso danifica a unha." }
 ];
 
 var CATEGORIES = [
-  { id: "maos", label: "Cuidado das mãos", title: "Mãos", note: "Manicure, gel e spa." },
-  { id: "pes", label: "Cuidado dos pés", title: "Pés", note: "Pedicure, gel e spa." },
-  { id: "alongamento", label: "Unhas longas", title: "Alongamento", note: "Gel, fibra, manutenção e remoção." },
-  { id: "combos", label: "Mãos e pés juntos", title: "Combos", note: "O atendimento completo em uma só visita." }
+  { id: "gel", label: "Esmalte em gel", title: "Esmaltação em Gel", note: "Brilho intenso por até 3 semanas." },
+  { id: "f1", label: "Molde F1", title: "Alongamento Molde F1", note: "Unhas longas no molde F1." }
 ];
 
 /* ---------- Utilidades ---------- */
