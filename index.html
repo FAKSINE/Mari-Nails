@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<!-- Modelo v1 — site de serviços para studio de unhas (cardápio de serviços com agendamento pelo WhatsApp). Base estrutural: cardápio digital v6.1. Sem fotos, sem dependências externas. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mari Nails — Serviços e agendamento</title>
+<meta name="description" content="Serviços do Mari Nails, em Guarulhos — SP. Manicure, pedicure, esmaltação em gel, alongamento e combos, com agendamento pelo WhatsApp.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#100d0a;color:#f4ede1;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;background:#100d0a;padding-bottom:120px}
+
+  /* ---------- Cabeçalho do studio (bloco sólido, tipográfico) ---------- */
+  .brand{background:#1c1611;padding:28px 20px 22px;border-bottom:1px solid #2a211a}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#d99a86;margin-bottom:8px}
+  .brand h1{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+  .brand .meta{font-size:14px;color:#cfc4b4;margin-top:10px;line-height:1.6}
+  .brand .meta strong{color:#f4ede1;font-weight:600}
+  .status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:#100d0a;border:1px solid #3a2f24;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:#3fae62}
+  .status.closed .dot{background:#c0392b}
+  .status small{font-weight:500;color:#b3a393}
+
+  /* ---------- Faixa de atendimento (vidro, sem foto) ---------- */
+  .info-strip{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 20px 0;padding:12px 14px;background:rgba(28,22,17,.72);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(255,255,255,.10);border-radius:10px;font-size:13px;color:#cfc4b4}
+  .info-strip b{color:#d99a86}
+
+  /* ---------- Busca ---------- */
+  .searchbar{padding:16px 20px 4px}
+  .searchbar input{
+    width:100%;background:rgba(28,22,17,.72);
+    -webkit-backdrop-filter:blur(12px) saturate(140%);
+    backdrop-filter:blur(12px) saturate(140%);
+    border:1px solid rgba(255,255,255,.10);border-radius:10px;color:#f4ede1;
+    font-size:16px;padding:13px 15px;outline:none;
+  }
+  .searchbar input::placeholder{color:#8a7d6e}
+  .searchbar input:focus{border-color:#d99a86}
+
+  /* ---------- Navegação ---------- */
+  nav{
+    position:sticky;top:0;z-index:15;
+    background:rgba(16,13,10,.72);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    display:flex;overflow-x:auto;padding:0 12px;scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav a{
+    flex:0 0 auto;text-decoration:none;color:#b3a393;
+    font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    padding:14px 12px 12px;border-bottom:2px solid transparent;white-space:nowrap;
+  }
+  nav a.active{color:#d99a86;border-bottom-color:#d99a86}
+
+  main{padding:6px 0 0}
+  section{padding:26px 20px 6px;scroll-margin-top:56px}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#d99a86;margin-bottom:5px}
+  h2{font-size:22px;font-weight:800;letter-spacing:.2px;margin-bottom:4px}
+  .section-note{font-size:14px;color:#b3a393;margin-bottom:18px}
+  .empty-msg{display:none;padding:32px 20px;text-align:center;color:#b3a393;font-size:15px}
+
+  /* ---------- Serviços em linha (sem foto) ---------- */
+  .tag-inline{
+    display:inline-block;background:#d99a86;color:#1c1210;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+    padding:4px 9px;border-radius:4px;margin-bottom:8px;
+  }
+  .row{display:flex;gap:14px;background:#1c1611;border:1px solid #2a211a;border-radius:14px;padding:16px;margin-bottom:14px;align-items:center;cursor:pointer}
+  .row-mark{flex:0 0 4px;width:4px;align-self:stretch;border-radius:99px;background:#d99a86}
+  .row-body{flex:1;min-width:0}
+  .row-head{display:flex;align-items:baseline;gap:8px}
+  .row-head h3{font-size:16px;font-weight:700;line-height:1.35}
+  .row-body p{font-size:14px;color:#b3a393;line-height:1.5;margin-top:4px}
+  .row-duration{font-size:12px;color:#8a7d6e;margin-top:6px}
+  .row-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+  .price{font-size:16px;font-weight:800;color:#d99a86;white-space:nowrap}
+  .btn-add-sm{
+    flex:0 0 auto;background:transparent;color:#d99a86;border:1px solid #d99a86;border-radius:8px;
+    font-size:14px;font-weight:800;padding:8px 14px;cursor:pointer;
+  }
+
+  /* ---------- Informações ---------- */
+  .info{margin:26px 20px 0;padding:20px;background:#1c1611;border:1px solid #2a211a;border-radius:12px}
+  .info h2{font-size:15px;margin-bottom:8px}
+  .info p{font-size:14px;color:#b3a393;line-height:1.65}
+  .info p + p{margin-top:6px}
+  .info strong{color:#f4ede1}
+
+  footer{padding:24px 20px;text-align:center}
+  footer p{font-size:11px;line-height:1.6;color:#8a7d6e}
+
+  /* ---------- Barra do agendamento ---------- */
+  .cart-bar{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;
+    width:min(560px,calc(100% - 32px));
+    display:none;background:rgba(28,22,17,.60);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    backdrop-filter:blur(22px) saturate(160%);
+    color:#f4ede1;border:1px solid rgba(255,255,255,.16);border-radius:12px;
+    font-size:16px;font-weight:800;padding:16px 20px;cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
+    justify-content:space-between;align-items:center;gap:10px;
+  }
+  .cart-bar.show{display:flex}
+  .cart-bar .count{background:#d99a86;color:#1c1210;border-radius:999px;font-size:13px;padding:2px 9px;margin-left:8px}
+  .cart-bar #cart-total{color:#d99a86;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+  /* ---------- Overlays / sheets ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.65);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
+    background:rgba(28,22,17,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+    border-radius:18px 18px 0 0;padding:8px 20px 20px;
+  }
+  .sheet-grip{width:44px;height:4px;background:#4a3d2e;border-radius:99px;margin:8px auto 14px}
+  .sheet-close{margin-left:auto;background:none;border:0;color:#b3a393;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+  .check{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #2a211a;cursor:pointer;font-size:15px}
+  .check:last-child{border-bottom:0}
+  .check input{accent-color:#d99a86;width:18px;height:18px;flex:0 0 auto}
+  .check .free{margin-left:auto;font-size:12px;color:#8a7d6e}
+  .qty-btn{
+    width:44px;height:44px;border-radius:50%;border:1px solid #4a3d2e;background:#100d0a;color:#f4ede1;
+    font-size:19px;font-weight:700;cursor:pointer;
+  }
+  .qty-btn:disabled{opacity:.35;cursor:not-allowed}
+  .qty-num{font-size:17px;font-weight:800;min-width:22px;text-align:center}
+  .btn-confirm{
+    width:100%;margin-top:14px;background:#d99a86;color:#1c1210;border:0;border-radius:10px;
+    font-size:16px;font-weight:800;padding:16px;cursor:pointer;
+  }
+  .btn-confirm:disabled{opacity:.45;cursor:not-allowed}
+
+  /* ---------- Tela de detalhes do serviço ---------- */
+  .details-sheet{
+    width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
+    background:rgba(28,22,17,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+    border-radius:18px 18px 0 0;
+  }
+  .details-body{padding:20px 20px 8px}
+  .details-head{display:flex;align-items:baseline;gap:10px}
+  .details-head h3{font-size:22px;font-weight:800;line-height:1.25}
+  .details-head .price{font-size:20px}
+  .details-body .long-desc{font-size:15px;color:#cfc4b4;line-height:1.6;margin-top:10px}
+  .details-body h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#d99a86;margin:20px 0 8px}
+  .details-body ul{list-style:none}
+  .details-body ul li{font-size:14px;color:#cfc4b4;padding:5px 0 5px 18px;position:relative}
+  .details-body ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:#d99a86}
+  .detail-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #2a211a;font-size:14px}
+  .detail-row span:first-child{color:#b3a393;flex:0 0 auto}
+  .detail-row span:last-child{text-align:right;font-weight:600}
+  .details-actions{position:sticky;bottom:0;background:rgba(28,22,17,.78);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.09);margin-top:20px}
+  .details-close-row{display:flex;justify-content:flex-end;padding:10px 12px 0}
+  .details-close-row .sheet-close{margin-left:0}
+
+  /* ---------- Drawer do agendamento ---------- */
+  .drawer{
+    position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.65);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .drawer.open{display:flex}
+  .drawer-sheet{
+    width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
+    background:rgba(28,22,17,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+    border-radius:18px 18px 0 0;padding:8px 20px 24px;
+  }
+  .drawer-sheet h3{font-size:19px;font-weight:800;margin:6px 0 4px}
+  .drawer-sheet .sub{font-size:13px;color:#b3a393;margin-bottom:14px}
+  .steps{display:flex;gap:6px;margin:12px 0 6px}
+  .step{flex:1;text-align:center;font-size:12px;font-weight:700;color:#8a7d6e;background:#100d0a;border:1px solid #2a211a;border-radius:8px;padding:8px 4px;line-height:1.4}
+  .step b{display:block;color:#d99a86;font-size:13px}
+  .step.active{color:#f4ede1;border-color:#d99a86}
+  .cart-item{padding:14px 0;border-bottom:1px solid #2a211a}
+  .cart-item-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .cart-item-head b{font-size:15px}
+  .cart-item-head .ci-price{font-weight:800;color:#d99a86;white-space:nowrap}
+  .cart-item .detail{font-size:13px;color:#b3a393;line-height:1.6;margin-top:5px}
+  .ci-controls{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .ci-controls .qty-btn{width:44px;height:44px;font-size:18px}
+  .ci-remove{margin-left:auto;background:none;border:0;color:#c0392b;font-size:13px;font-weight:700;cursor:pointer}
+  .field{margin-top:14px}
+  .field label{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#b3a393;display:block;margin-bottom:6px}
+  .field input{
+    width:100%;background:#100d0a;border:1px solid #4a3d2e;border-radius:10px;color:#f4ede1;
+    font-size:15px;padding:12px;outline:none;font-family:inherit;
+  }
+  .field input:focus{border-color:#d99a86}
+  .field input[type="date"]{min-height:44px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{
+    border:1px solid #4a3d2e;background:#100d0a;color:#f4ede1;border-radius:999px;
+    font-size:14px;font-weight:700;padding:10px 16px;cursor:pointer;min-height:44px;
+  }
+  .pill.selected{background:#d99a86;border-color:#d99a86;color:#1c1210}
+  .fulfill{display:flex;gap:8px;margin-top:20px}
+  .fulfill .pill{flex:1;text-align:center;padding:12px 8px}
+  .totals{margin-top:20px;padding-top:14px;border-top:1px solid #2a211a}
+  .totals .line{display:flex;justify-content:space-between;font-size:14px;color:#b3a393;padding:3px 0}
+  .totals .line.total{font-size:18px;font-weight:800;color:#f4ede1;padding-top:8px}
+  .totals .line.total span:last-child{color:#d99a86}
+  .btn-whats{
+    width:100%;margin-top:16px;background:#1e7a46;color:#fff;border:0;border-radius:10px;
+    font-size:16px;font-weight:800;padding:16px;cursor:pointer;
+  }
+  .btn-whats:disabled{opacity:.45;cursor:not-allowed}
+  .drawer-error{display:none;margin-top:10px;color:#ff8a75;font-size:13px;font-weight:600;text-align:center}
+  .cart-empty{padding:28px 0;text-align:center;color:#b3a393;font-size:15px}
+
+  /* Reserva sem desfoque: aparelhos antigos veem fundo sólido, sem perder leitura. */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    nav{background:#100d0a;border-bottom-color:#2a211a}
+    .searchbar input{background:#1c1611;border-color:#3a2f24}
+    .info-strip{background:#1c1611;border-color:#3a2f24}
+    .cart-bar{background:#1c1611}
+    .sheet,.drawer-sheet,.details-sheet{background:#1c1611}
+    .details-actions{background:#1c1611}
+  }
+  .drawer-note{font-size:12px;color:#8a7d6e;line-height:1.6;margin-top:12px;text-align:center}
+  .linklike{background:none;border:0;color:#d99a86;font-size:inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0}
+  .privacy-body p{font-size:14px;color:#b3a393;line-height:1.65;margin-top:10px}
+  .privacy-body p b{color:#f4ede1}
+  .privacy-body h4{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#d99a86;margin:20px 0 4px}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #d99a86;outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  @media (min-width:600px){
+    .sheet,.drawer-sheet{border-radius:18px;margin-bottom:24px}
+    .overlay,.drawer{align-items:center;padding:24px}
+    .details-sheet{border-radius:18px}
+  }
+  @media (max-width:599px){
+    .details-sheet{height:100dvh;max-height:100dvh;border-radius:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <p class="eyebrow">Studio de unhas</p>
+    <h1>Mari Nails</h1>
+    <p class="meta"><strong>Guarulhos — SP</strong><br>Segunda a sábado, das 9h às 19h · Atendimento com hora marcada</p>
+    <span class="status" id="status-pill"><span class="dot"></span><span id="status-text">Aberto agora</span></span>
+  </header>
+
+  <!-- Atendimento com hora marcada — sem taxa de entrega -->
+  <div class="info-strip" role="note">
+    <span><b>Atendimento com hora marcada</b> · Seg–sáb 9h–19h</span><span>Pix, cartão e dinheiro</span>
+  </div>
+
+  <div class="searchbar">
+    <input type="search" id="search" placeholder="Buscar serviço — ex.: gel, spa, alongamento" aria-label="Buscar serviço">
+  </div>
+
+  <nav aria-label="Categorias de serviços" id="cat-nav">
+    <a href="#maos" class="active">Mãos</a>
+    <a href="#pes">Pés</a>
+    <a href="#alongamento">Alongamento</a>
+    <a href="#combos">Combos</a>
+  </nav>
+
+  <main id="menu"></main>
+  <p class="empty-msg" id="empty-msg">Nenhum serviço encontrado para essa busca.</p>
+
+  <aside class="info" aria-label="Informações do agendamento">
+    <h2>Como agendar</h2>
+    <p>Toque em um serviço para ver o que inclui, a duração e os cuidados. Depois toque em Adicionar e escolha a data e o horário. O agendamento vai pronto para o WhatsApp do studio, para confirmar.</p>
+    <p><strong>Endereço:</strong> Guarulhos — SP<br><strong>Horário:</strong> segunda a sábado, das 9h às 19h</p>
+    <p><strong>Pagamento:</strong> Pix, cartão ou dinheiro — na hora do atendimento.<br><strong>Cancelamento:</strong> avise com pelo menos 3h de antecedência pelo WhatsApp.</p>
+  </aside>
+
+  <footer>
+    <p>Modelo de demonstração. Nome, serviços, preços, horários e número de WhatsApp devem ser trocados pelos do cliente antes da publicação.</p>
+    <p><button class="linklike" id="privacy-link-footer" type="button">Política de Privacidade</button></p>
+  </footer>
+</div>
+
+<button class="cart-bar" id="cart-bar" type="button">
+  <span>Ver agendamento <span class="count" id="cart-count">0</span></span>
+  <span id="cart-total">R$ 0,00</span>
+</button>
+
+<!-- Tela de detalhes do serviço -->
+<div class="overlay" id="details-overlay" role="dialog" aria-modal="true" aria-labelledby="details-title">
+  <div class="details-sheet" id="details-sheet"></div>
+</div>
+
+<!-- Drawer do agendamento -->
+<div class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Seu agendamento">
+  <div class="drawer-sheet">
+    <div class="sheet-grip"></div>
+    <div style="display:flex;align-items:flex-start">
+      <div>
+        <h3>Seu agendamento</h3>
+        <p class="sub">Confira os serviços, a data e o horário antes de enviar pelo WhatsApp.</p>
+      </div>
+      <button class="sheet-close" id="cart-close" type="button" aria-label="Fechar" style="margin-left:auto">×</button>
+    </div>
+    <div class="steps" aria-label="Passos do agendamento">
+      <div class="step"><b>1</b>Escolher</div>
+      <div class="step"><b>2</b>Data e horário</div>
+      <div class="step active"><b>3</b>Confirmar no WhatsApp</div>
+    </div>
+    <div id="cart-items"></div>
+    <div id="cart-form">
+      <div class="field">
+        <label for="booking-date">Data do atendimento</label>
+        <input type="date" id="booking-date">
+      </div>
+      <div class="field">
+        <label>Horário</label>
+        <div class="pills" role="group" aria-label="Horário" id="time-pills">
+          <button class="pill" type="button" data-time="09:00">09:00</button>
+          <button class="pill" type="button" data-time="10:30">10:30</button>
+          <button class="pill" type="button" data-time="13:00">13:00</button>
+          <button class="pill" type="button" data-time="14:30">14:30</button>
+          <button class="pill" type="button" data-time="16:00">16:00</button>
+          <button class="pill" type="button" data-time="17:30">17:30</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="customer-name">Seu nome</label>
+        <input type="text" id="customer-name" placeholder="Como devemos te chamar?" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="customer-phone">Seu telefone (WhatsApp)</label>
+        <input type="tel" id="customer-phone" placeholder="(11) 99999-9999" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label>Pagamento</label>
+        <div class="fulfill" role="group" aria-label="Pagamento" style="margin-top:0">
+          <button class="pill selected" id="pay-pix" type="button">Pix</button>
+          <button class="pill" id="pay-card" type="button">Cartão</button>
+          <button class="pill" id="pay-cash" type="button">Dinheiro</button>
+        </div>
+      </div>
+      <div class="totals">
+        <div class="line"><span>Subtotal</span><span id="cart-subtotal">R$ 0,00</span></div>
+        <div class="line total"><span>Total</span><span id="cart-total-2">R$ 0,00</span></div>
+      </div>
+      <label class="check" style="margin-top:16px"><input type="checkbox" id="opt-marketing"> Quero receber ofertas e novidades no WhatsApp <span class="free">opcional</span></label>
+      <p class="drawer-note">Usamos seus dados (nome e telefone) só para confirmar e lembrar este agendamento. <button type="button" class="linklike" id="privacy-link-cart">Política de Privacidade</button></p>
+      <button class="btn-whats" id="send-order" type="button">Agendar pelo WhatsApp</button>
+      <p class="drawer-error" id="drawer-error">Informe seu nome para agendar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Política de privacidade (modelo — trocar [colchetes] pelos dados da loja) -->
+<div class="overlay" id="privacy-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <div style="display:flex;align-items:flex-start">
+      <h3 id="privacy-title" style="font-size:19px;font-weight:800;margin:6px 0 4px">Política de Privacidade</h3>
+      <button class="sheet-close" id="privacy-close" type="button" aria-label="Fechar" style="margin-left:auto">×</button>
+    </div>
+    <div class="privacy-body">
+      <p><b>Quem somos.</b> [Razão social do studio], CNPJ [00.000.000/0000-00], é a controladora dos seus dados neste site. Contato para assuntos de privacidade: WhatsApp do studio ou privacidade@[studio].com.br.</p>
+      <h4>Quais dados coletamos</h4>
+      <p>Nome, telefone (WhatsApp), data e horário do agendamento, serviços escolhidos e forma de pagamento.</p>
+      <h4>Para que usamos</h4>
+      <p>Confirmar o agendamento e lembrar você do horário pelo WhatsApp (execução do contrato). Enviar ofertas só para quem marcou que quer receber (consentimento — você pode pedir para parar a qualquer momento, respondendo SAIR).</p>
+      <h4>Com quem compartilhamos</h4>
+      <p>WhatsApp/Meta (envio do agendamento); a hospedagem deste site; e o contador, quando houver nota fiscal. Não vendemos seus dados.</p>
+      <h4>Por quanto tempo guardamos</h4>
+      <p>Os dados do agendamento ficam enquanto você for cliente ativa. Cópias soltas em planilhas ou papéis são eliminadas.</p>
+      <h4>Seus direitos (art. 18 da LGPD)</h4>
+      <p>Você pode confirmar, acessar, corrigir e pedir a exclusão dos seus dados, e revogar o consentimento para ofertas — pelo WhatsApp do studio ou pelo e-mail acima.</p>
+      <h4>Cookies</h4>
+      <p>Este site não usa cookies de rastreamento nem publicidade. Se um dia entrar Analytics ou pixel, pediremos a sua permissão antes.</p>
+      <p>Última atualização: 06/12/2026.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Dados ---------- */
+var WHATSAPP_NUMBER = "5511999999999"; // FICTÍCIO — trocar pelo número do cliente
+
+var SERVICES = [
+  { id: "manicure", cat: "maos", name: "Manicure simples", price: 3500, duration: "45 min",
+    desc: "Cutilagem, lixamento e esmaltação tradicional.",
+    longDesc: "Cuidado completo das unhas das mãos: cutilagem, lixamento no formato que você preferir e esmaltação tradicional com a cor da sua escolha.",
+    includes: ["Cutilagem", "Lixamento e polimento", "Esmaltação tradicional", "Hidratação das cutículas"],
+    care: "Evite molhar as mãos nas 2h seguintes para o esmalte fixar bem." },
+  { id: "gel-maos", cat: "maos", name: "Esmaltação em gel", price: 5500, duration: "1h", tag: "Mais pedido",
+    desc: "Esmalte em gel com brilho intenso e duração de até 3 semanas.",
+    longDesc: "Esmaltação em gel sobre a unha natural: preparo da unha, aplicação do gel e secagem em cabine. Brilho intenso e duração de até 3 semanas, sem descascar.",
+    includes: ["Preparo da unha natural", "Esmalte em gel (cor à escolha)", "Secagem em cabine UV/LED", "Finalização com óleo de cutícula"],
+    care: "Não use a unha como ferramenta nos primeiros dias. Retire sempre no studio." },
+  { id: "spa-maos", cat: "maos", name: "Spa das mãos", price: 4500, duration: "1h",
+    desc: "Manicure completa com esfoliação e hidratação profunda.",
+    longDesc: "Manicure completa com um ritual de cuidado: esfoliação suave, hidratação profunda com máscara e massagem relaxante nas mãos.",
+    includes: ["Manicure completa", "Esfoliação", "Máscara hidratante", "Massagem relaxante"],
+    care: "Ideal para mãos ressecadas. Evite produtos de limpeza sem luva no dia." },
+  { id: "pedicure", cat: "pes", name: "Pedicure simples", price: 4000, duration: "50 min",
+    desc: "Cutilagem, lixamento e esmaltação tradicional nos pés.",
+    longDesc: "Cuidado completo dos pés: cutilagem, lixamento das unhas, remoção suave de calosidades e esmaltação tradicional.",
+    includes: ["Cutilagem", "Lixamento das unhas", "Remoção suave de calosidades", "Esmaltação tradicional"],
+    care: "Use calçado confortável e aberto após o atendimento." },
+  { id: "gel-pes", cat: "pes", name: "Pedicure com esmaltação em gel", price: 7500, duration: "1h10",
+    desc: "Pedicure completa com esmalte em gel de longa duração.",
+    longDesc: "Pedicure completa com esmalte em gel: unhas dos pés com brilho intenso e duração de até 4 semanas, perfeito para quem usa sapato fechado.",
+    includes: ["Pedicure completa", "Esmalte em gel (cor à escolha)", "Secagem em cabine UV/LED", "Hidratação dos pés"],
+    care: "Duração de até 4 semanas. Retire sempre no studio." },
+  { id: "spa-pes", cat: "pes", name: "Spa dos pés", price: 5500, duration: "1h",
+    desc: "Pedicure completa com escalda-pés, esfoliação e massagem.",
+    longDesc: "Pedicure completa com ritual de spa: escalda-pés relaxante, esfoliação, hidratação profunda e massagem nos pés e nas pernas.",
+    includes: ["Pedicure completa", "Escalda-pés", "Esfoliação e hidratação profunda", "Massagem nos pés e pernas"],
+    care: "Chegue com os pés limpos e evite salto alto no resto do dia." },
+  { id: "along-gel", cat: "alongamento", name: "Alongamento em gel", price: 18000, duration: "2h30",
+    desc: "Unhas alongadas em gel, no formato e tamanho que você quiser.",
+    longDesc: "Alongamento em gel sobre a unha natural ou tip: formato e tamanho à sua escolha, com acabamento natural e resistente.",
+    includes: ["Preparo da unha natural", "Alongamento em gel", "Formato à escolha (quadrada, redonda, almond)", "Esmaltação tradicional incluída"],
+    care: "Manutenção a cada 3 semanas. Não arranque o alongamento em casa." },
+  { id: "along-fibra", cat: "alongamento", name: "Alongamento em fibra", price: 20000, duration: "2h30",
+    desc: "Alongamento em fibra de vidro, mais resistente e natural.",
+    longDesc: "Alongamento em fibra de vidro: o mais resistente e com o acabamento mais natural. Ideal para unhas fracas ou roídas.",
+    includes: ["Preparo da unha natural", "Aplicação da fibra de vidro", "Formato à escolha", "Esmaltação tradicional incluída"],
+    care: "Manutenção a cada 3 semanas. Evite pancadas na ponta das unhas." },
+  { id: "manutencao", cat: "alongamento", name: "Manutenção", price: 12000, duration: "1h30",
+    desc: "Retoque do crescimento e troca do esmalte do alongamento.",
+    longDesc: "Manutenção do alongamento: preenchimento do crescimento, correção de eventuais quebras e troca do esmalte.",
+    includes: ["Preenchimento do crescimento", "Correção de quebras", "Nova esmaltação"],
+    care: "Faça a cada 3 semanas para o alongamento durar bem." },
+  { id: "remocao", cat: "alongamento", name: "Remoção", price: 4000, duration: "30 min",
+    desc: "Remoção segura do alongamento, sem danificar a unha natural.",
+    longDesc: "Remoção do alongamento em gel ou fibra com técnica segura, seguida de hidratação da unha natural.",
+    includes: ["Remoção segura do alongamento", "Lixamento suave", "Hidratação da unha natural"],
+    care: "Nunca arranque o alongamento em casa: isso danifica a unha." },
+  { id: "combo-maos-pes", cat: "combos", name: "Manicure + Pedicure", price: 6500, duration: "1h30",
+    desc: "Mãos e pés cuidados no mesmo atendimento.",
+    longDesc: "O clássico do studio: manicure e pedicure simples no mesmo atendimento, com esmaltação tradicional nas mãos e nos pés.",
+    includes: ["Manicure simples completa", "Pedicure simples completa", "Esmaltação tradicional"],
+    care: "Reserve 1h30 sem pressa e venha com os pés limpos." },
+  { id: "combo-gel", cat: "combos", name: "Manicure + Pedicure + gel", price: 11000, duration: "2h", tag: "Mais pedido",
+    desc: "Mãos e pés com esmaltação em gel de longa duração.",
+    longDesc: "Manicure e pedicure com esmaltação em gel nas mãos e nos pés. Saia do studio pronta para até 3 semanas sem retoque.",
+    includes: ["Manicure com esmalte em gel", "Pedicure com esmalte em gel", "Secagem em cabine UV/LED"],
+    care: "Duração de até 3 semanas nas mãos e 4 nos pés." }
+];
+
+var CATEGORIES = [
+  { id: "maos", label: "Cuidado das mãos", title: "Mãos", note: "Manicure, gel e spa." },
+  { id: "pes", label: "Cuidado dos pés", title: "Pés", note: "Pedicure, gel e spa." },
+  { id: "alongamento", label: "Unhas longas", title: "Alongamento", note: "Gel, fibra, manutenção e remoção." },
+  { id: "combos", label: "Mãos e pés juntos", title: "Combos", note: "O atendimento completo em uma só visita." }
+];
+
+/* ---------- Utilidades ---------- */
+function fmt(cents) {
+  return "R$ " + (cents / 100).toFixed(2).replace(".", ",");
+}
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function fmtDate(iso) {
+  if (!iso) return "";
+  var p = iso.split("-");
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+
+/* ---------- Status aberto / fechado ---------- */
+(function updateStatus() {
+  var now = new Date();
+  var day = now.getDay(); // 0 dom, 1 seg ... 6 sáb
+  var hour = now.getHours() + now.getMinutes() / 60;
+  var openDay = day >= 1 && day <= 6; // seg a sáb
+  var open = openDay && hour >= 9 && hour < 19;
+  var pill = $("status-pill");
+  var text = $("status-text");
+  if (open) {
+    pill.classList.remove("closed");
+    text.textContent = "Aberto agora · fecha às 19h";
+  } else {
+    pill.classList.add("closed");
+    text.textContent = "Fechado agora · abre às 9h";
+  }
+})();
+
+/* ---------- Render dos serviços ---------- */
+var currentFilter = "";
+
+function renderMenu() {
+  var menu = $("menu");
+  var q = currentFilter.trim().toLowerCase();
+  var html = "";
+  var anyVisible = false;
+
+  CATEGORIES.forEach(function (cat) {
+    var items = SERVICES.filter(function (it) {
+      if (it.cat !== cat.id) return false;
+      if (!q) return true;
+      return (it.name + " " + it.desc).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!items.length) return;
+    anyVisible = true;
+    html += '<section id="' + cat.id + '">';
+    html += '<p class="section-label">' + cat.label + '</p>';
+    html += '<h2>' + cat.title + '</h2>';
+    html += '<p class="section-note">' + cat.note + '</p>';
+
+    items.forEach(function (it) {
+      html += '<article class="row" data-id="' + it.id + '">';
+      html += '<div class="row-mark" aria-hidden="true"></div>';
+      html += '<div class="row-body">' + (it.tag ? '<span class="tag-inline">' + it.tag + '</span>' : '') +
+              '<div class="row-head"><h3>' + esc(it.name) + '</h3></div>';
+      html += '<p>' + esc(it.desc) + '</p>';
+      html += '<p class="row-duration">Duração: ' + esc(it.duration) + '</p>';
+      html += '<div class="row-foot"><span class="price">' + fmt(it.price) + '</span>' +
+              '<button class="btn-add-sm" type="button" data-add="' + it.id + '">Adicionar</button></div>';
+      html += '</div></article>';
+    });
+    html += '</section>';
+  });
+
+  menu.innerHTML = html;
+  $("empty-msg").style.display = anyVisible ? "none" : "block";
+
+  // Serviços entram direto no agendamento: não há personalização.
+  menu.querySelectorAll("[data-add]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var item = SERVICES.find(function (i) { return i.id === btn.getAttribute("data-add"); });
+      if (item) {
+        addCartEntry(item);
+        renderCart();
+      }
+    });
+  });
+  // Clicar em qualquer outro lugar do card abre a tela de detalhes.
+  menu.querySelectorAll("article[data-id]").forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("[data-add]")) return;
+      openDetails(card.getAttribute("data-id"));
+    });
+  });
+}
+renderMenu();
+
+$("search").addEventListener("input", function (e) {
+  currentFilter = e.target.value;
+  renderMenu();
+});
+
+/* Navegação ativa ao rolar */
+document.querySelectorAll("#cat-nav a").forEach(function (a) {
+  a.addEventListener("click", function () {
+    document.querySelectorAll("#cat-nav a").forEach(function (x) { x.classList.remove("active"); });
+    a.classList.add("active");
+  });
+});
+
+/* ---------- Tela de detalhes do serviço ---------- */
+var detailsItem = null;
+
+function openDetails(itemId) {
+  var item = SERVICES.find(function (i) { return i.id === itemId; });
+  if (!item) return;
+  detailsItem = item;
+
+  var html = '<div class="details-close-row"><button class="sheet-close" id="details-close" type="button" aria-label="Fechar">×</button></div>';
+  html += '<div class="details-body">';
+  if (item.tag) html += '<span class="tag-inline">' + esc(item.tag) + '</span>';
+  html += '<div class="details-head"><h3 id="details-title">' + esc(item.name) + '</h3>' +
+          '<span class="price">' + fmt(item.price) + '</span></div>';
+  html += '<p class="long-desc">' + esc(item.longDesc) + '</p>';
+  html += '<h4>O que inclui</h4><ul>';
+  item.includes.forEach(function (inc) { html += '<li>' + esc(inc) + '</li>'; });
+  html += '</ul>';
+  html += '<div class="detail-row"><span>Duração</span><span>' + esc(item.duration) + '</span></div>';
+  html += '<div class="detail-row"><span>Cuidados</span><span>' + esc(item.care) + '</span></div>';
+  html += '</div>';
+  html += '<div class="details-actions">' +
+          '<button class="btn-confirm" id="details-add" type="button" style="margin-top:0">Adicionar · ' + fmt(item.price) + '</button>' +
+          '</div>';
+
+  $("details-sheet").innerHTML = html;
+  $("details-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  $("details-close").addEventListener("click", closeDetails);
+  $("details-add").addEventListener("click", function () {
+    addCartEntry(detailsItem);
+    closeDetails();
+    renderCart();
+  });
+}
+
+function closeDetails() {
+  $("details-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+  detailsItem = null;
+}
+$("details-overlay").addEventListener("click", function (e) {
+  if (e.target === $("details-overlay")) closeDetails();
+});
+
+/* ---------- Agendamento (estado) ---------- */
+var cart = [];
+var selectedTime = null;
+var payment = "Pix";
+
+function cartCount() {
+  return cart.reduce(function (n, c) { return n + c.qty; }, 0);
+}
+function cartTotal() {
+  return cart.reduce(function (n, c) { return n + c.qty * c.item.price; }, 0);
+}
+
+function addCartEntry(item) {
+  var existing = cart.find(function (c) { return c.item.id === item.id; });
+  if (existing) existing.qty += 1;
+  else cart.push({ item: item, qty: 1 });
+}
+
+/* ---------- Render e ações do agendamento ---------- */
+function renderCart() {
+  var bar = $("cart-bar");
+  var count = cartCount();
+  if (count > 0) {
+    bar.classList.add("show");
+    $("cart-count").textContent = count;
+    $("cart-total").textContent = fmt(cartTotal());
+  } else {
+    bar.classList.remove("show");
+  }
+
+  var box = $("cart-items");
+  if (!cart.length) {
+    box.innerHTML = '<p class="cart-empty">Seu agendamento está vazio. Toque em um serviço para começar.</p>';
+    $("cart-form").style.display = "none";
+    return;
+  }
+  $("cart-form").style.display = "block";
+
+  var html = "";
+  cart.forEach(function (c, i) {
+    html += '<div class="cart-item"><div class="cart-item-head"><b>' + c.qty + '× ' + esc(c.item.name) +
+            '</b><span class="ci-price">' + fmt(c.qty * c.item.price) + '</span></div>';
+    html += '<p class="detail">Duração: ' + esc(c.item.duration) + '</p>';
+    html += '<div class="ci-controls">' +
+            '<button class="qty-btn" type="button" data-dec="' + i + '" aria-label="Diminuir">−</button>' +
+            '<span class="qty-num">' + c.qty + '</span>' +
+            '<button class="qty-btn" type="button" data-inc="' + i + '" aria-label="Aumentar">+</button>' +
+            '<button class="ci-remove" type="button" data-remove="' + i + '">Remover</button></div></div>';
+  });
+  box.innerHTML = html;
+
+  box.querySelectorAll("[data-inc]").forEach(function (b) {
+    b.addEventListener("click", function () { cart[+b.getAttribute("data-inc")].qty++; renderCart(); });
+  });
+  box.querySelectorAll("[data-dec]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var it = cart[+b.getAttribute("data-dec")];
+      if (it.qty > 1) it.qty--; else cart.splice(cart.indexOf(it), 1);
+      renderCart();
+    });
+  });
+  box.querySelectorAll("[data-remove]").forEach(function (b) {
+    b.addEventListener("click", function () { cart.splice(+b.getAttribute("data-remove"), 1); renderCart(); });
+  });
+
+  $("cart-subtotal").textContent = fmt(cartTotal());
+  $("cart-total-2").textContent = fmt(cartTotal());
+}
+renderCart();
+
+$("cart-bar").addEventListener("click", function () {
+  renderCart();
+  $("cart-drawer").classList.add("open");
+  document.body.style.overflow = "hidden";
+});
+$("cart-close").addEventListener("click", function () {
+  $("cart-drawer").classList.remove("open");
+  document.body.style.overflow = "";
+});
+$("cart-drawer").addEventListener("click", function (e) {
+  if (e.target === $("cart-drawer")) {
+    $("cart-drawer").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+});
+
+/* Data mínima: hoje */
+(function setMinDate() {
+  var d = new Date();
+  var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  $("booking-date").min = iso;
+})();
+
+/* Horários */
+document.querySelectorAll("#time-pills [data-time]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    selectedTime = btn.getAttribute("data-time");
+    document.querySelectorAll("#time-pills [data-time]").forEach(function (x) {
+      x.classList.toggle("selected", x === btn);
+    });
+    $("drawer-error").style.display = "none";
+  });
+});
+
+/* Pagamento */
+[["pay-pix", "Pix"], ["pay-card", "Cartão"], ["pay-cash", "Dinheiro"]].forEach(function (pair) {
+  $(pair[0]).addEventListener("click", function () {
+    payment = pair[1];
+    ["pay-pix", "pay-card", "pay-cash"].forEach(function (id) { $(id).classList.toggle("selected", id === pair[0]); });
+  });
+});
+
+/* Privacidade */
+function openPrivacy() { $("privacy-overlay").classList.add("open"); document.body.style.overflow = "hidden"; }
+function closePrivacy() { $("privacy-overlay").classList.remove("open"); document.body.style.overflow = ""; }
+$("privacy-close").addEventListener("click", closePrivacy);
+$("privacy-overlay").addEventListener("click", function (e) {
+  if (e.target === $("privacy-overlay")) closePrivacy();
+});
+["privacy-link-cart", "privacy-link-footer"].forEach(function (id) {
+  var el = $(id);
+  if (el) el.addEventListener("click", openPrivacy);
+});
+
+/* Enviar agendamento pelo WhatsApp */
+$("send-order").addEventListener("click", function () {
+  var name = $("customer-name").value.trim();
+  var phone = $("customer-phone").value.trim();
+  var date = $("booking-date").value;
+  var err = $("drawer-error");
+  function fail(msg) { err.textContent = msg; err.style.display = "block"; }
+  if (!cart.length) { fail("Seu agendamento está vazio."); return; }
+  if (!name) { fail("Informe seu nome para agendar."); $("customer-name").focus(); return; }
+  if (!phone) { fail("Informe seu telefone para confirmarmos o agendamento."); $("customer-phone").focus(); return; }
+  if (!date) { fail("Escolha a data do atendimento."); $("booking-date").focus(); return; }
+  if (!selectedTime) { fail("Escolha um horário."); return; }
+  err.style.display = "none";
+
+  var lines = [];
+  lines.push("*NOVO AGENDAMENTO — STUDIO UNHAS*");
+  lines.push("Cliente: " + name);
+  lines.push("Telefone: " + phone);
+  lines.push("Data: " + fmtDate(date) + " às " + selectedTime);
+  lines.push("");
+  cart.forEach(function (c, i) {
+    lines.push((i + 1) + ") " + c.qty + "x " + c.item.name + " (" + c.item.duration + ") — " + fmt(c.qty * c.item.price));
+  });
+  lines.push("");
+  lines.push("Subtotal: " + fmt(cartTotal()));
+  lines.push("Pagamento: " + payment);
+  lines.push("*Total: " + fmt(cartTotal()) + "*");
+  var marketing = $("opt-marketing");
+  if (marketing && marketing.checked) lines.push("Cliente aceitou receber ofertas no WhatsApp.");
+
+  var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+});
+</script>
+</body>
+</html>
